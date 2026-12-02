@@ -90,6 +90,11 @@
   <!-- Pointer Tank overlay (decorative, never intercepts input) -->
   <canvas id="tank-canvas" aria-hidden="true"></canvas>
 
+  <!-- Mobile top bar: solid backdrop behind the menu/sound buttons (hidden at 1024px+) -->
+  <header class="mobile-topbar">
+    <a href="#sec-01" class="mobile-brand" aria-label="Rabi Dahal, back to top">RD<span class="text-accent">.</span></a>
+  </header>
+
   <!-- Mobile Hamburger Toggle (Minimum 44x44px touch target) -->
   <button id="mobile-menu-btn" aria-label="Toggle menu" aria-controls="sidebar-nav" aria-expanded="false">
     <span class="hamburger-line"></span>
@@ -112,6 +117,9 @@
     </div>
     <div class="nav-footer">© 2026</div>
   </nav>
+
+  <!-- Tap-to-close backdrop behind the open mobile menu -->
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
   <!-- Floating Project Preview (Section 05) -->
   <div id="floating-preview" aria-hidden="true">
@@ -208,7 +216,7 @@
         </div>
         <div class="grid-span-3 stat-card">
           <div class="stat-num display-shout" id="stat-projects" data-target="0">0</div>
-          <div class="stat-label font-mono">Featured projects</div>
+          <div class="stat-label font-mono">Projects shown</div>
         </div>
         <div class="grid-span-3 stat-card">
           <div class="stat-num display-shout" id="stat-repos" data-target="0">0</div>

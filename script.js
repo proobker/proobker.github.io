@@ -504,23 +504,26 @@ document.addEventListener('mousedown', (e) => {
 // --- MOBILE MENU LOGIC ---
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const sidebarNav = document.getElementById('sidebar-nav');
+const navBackdrop = document.getElementById('nav-backdrop');
 
 if (mobileMenuBtn && sidebarNav) {
-  const closeMenu = () => {
-    sidebarNav.classList.remove('menu-open');
-    mobileMenuBtn.classList.remove('menu-open');
-    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  const setMenu = (open) => {
+    sidebarNav.classList.toggle('menu-open', open);
+    mobileMenuBtn.classList.toggle('menu-open', open);
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-active', open);
   };
+  const closeMenu = () => setMenu(false);
 
   mobileMenuBtn.addEventListener('click', () => {
-    const isOpen = sidebarNav.classList.toggle('menu-open');
-    mobileMenuBtn.classList.toggle('menu-open');
-    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    setMenu(!sidebarNav.classList.contains('menu-open'));
   });
 
   sidebarNav.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', closeMenu);
   });
+
+  if (navBackdrop) navBackdrop.addEventListener('click', closeMenu);
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && sidebarNav.classList.contains('menu-open')) {
@@ -528,4 +531,37 @@ if (mobileMenuBtn && sidebarNav) {
       mobileMenuBtn.focus();
     }
   });
+
+  // Close the drawer if the viewport grows into the desktop rail layout
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches) closeMenu();
+  });
 }
+
+// --- MOBILE TOP BAR: slide away while scrolling down, return on scroll up ---
+(() => {
+  const mobileQuery = window.matchMedia('(max-width: 1023px)');
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const y = window.scrollY;
+    const delta = y - lastY;
+    if (!mobileQuery.matches || document.body.classList.contains('menu-active') || y < 80) {
+      document.body.classList.remove('topbar-hidden');
+    } else if (delta > 6) {
+      document.body.classList.add('topbar-hidden');
+    } else if (delta < -6) {
+      document.body.classList.remove('topbar-hidden');
+    }
+    if (Math.abs(delta) > 6 || y < 80) lastY = y;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+})();

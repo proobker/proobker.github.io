@@ -29,6 +29,11 @@ let impact = null; // { t, dirX, dirY }
 const effects = []; // expanding rings
 let sparks = null;
 
+// Phones: cap pixel density to save GPU/battery; ignore address-bar height jitter.
+const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+const maxPixelRatio = () => Math.min(window.devicePixelRatio, isTouch ? 1.5 : 2);
+let lastWidth = window.innerWidth;
+
 function init() {
   const canvas = document.getElementById('webgl-canvas');
   if (!canvas) return;
@@ -41,11 +46,12 @@ function init() {
 
   renderer = new THREE.WebGLRenderer({
     canvas: canvas,
-    antialias: true,
+    antialias: !isTouch,
+    powerPreference: isTouch ? 'low-power' : 'default',
     alpha: true
   });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight, !isTouch);
+  renderer.setPixelRatio(maxPixelRatio());
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
 
@@ -309,11 +315,15 @@ function addLighting() {
 
 // ---------- Interaction ----------
 function onWindowResize() {
+  // On phones the URL bar showing/hiding fires height-only resizes; skip those.
+  if (isTouch && window.innerWidth === lastWidth) return;
+  lastWidth = window.innerWidth;
+
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
 
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight, !isTouch);
+  renderer.setPixelRatio(maxPixelRatio());
 
   positionDiscForViewport();
 }

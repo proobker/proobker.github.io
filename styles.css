@@ -1674,6 +1674,245 @@ body.past-hero #webgl-canvas {
   }
 }
 
+/* ---------- Mobile & touch polish ---------- */
+.mobile-topbar,
+.nav-backdrop {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  /* Solid bar behind the floating controls so headings never slide under them */
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(72px + env(safe-area-inset-top, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+    z-index: 90;
+    background: rgba(36, 34, 31, 0.82);
+    backdrop-filter: blur(12px) saturate(1.2);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    border-bottom: 1px solid var(--hairline-faint);
+  }
+
+  .mobile-brand {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--fg);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+  }
+
+  #mobile-menu-btn {
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    left: 16px;
+  }
+
+  .audio-control-panel {
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    right: 16px;
+  }
+
+  #mute-btn,
+  #tank-btn {
+    min-height: 44px;
+  }
+
+  .mobile-topbar,
+  #mobile-menu-btn,
+  .audio-control-panel {
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  body.topbar-hidden .mobile-topbar,
+  body.topbar-hidden #mobile-menu-btn,
+  body.topbar-hidden .audio-control-panel {
+    transform: translateY(calc(-100% - 24px));
+  }
+
+  /* Drawer: wider, larger tap rows, dimmed page behind it */
+  .left-index-nav {
+    width: min(84vw, 320px);
+    padding: calc(96px + env(safe-area-inset-top, 0px)) 28px calc(28px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .left-index-nav .nav-header {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 0;
+  }
+
+  .nav-item {
+    min-height: 54px;
+    border-bottom: 1px solid var(--hairline-faint);
+  }
+
+  .nav-item .nav-hover-text {
+    font-size: 19px;
+  }
+
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    background: rgba(18, 17, 15, 0.6);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  body.menu-active .nav-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.menu-active {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 767px) {
+  /* 03 — stats as a 2×2 grid instead of a tall stack */
+  .achievements-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .achievements-layout > .grid-span-12 {
+    grid-column: 1 / -1;
+  }
+
+  .achievements-layout > .stat-card {
+    grid-column: auto;
+  }
+
+  .hero-socials a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .stat-card {
+    min-height: 0;
+    padding: 22px 16px 18px;
+    gap: 14px;
+  }
+
+  .stat-num {
+    font-size: clamp(2.4rem, 12vw, 3rem);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  /* 04 — shorter cards, tappable links */
+  .arc-container {
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .arc-reactor {
+    aspect-ratio: 4 / 3;
+  }
+
+  .arc-links {
+    gap: 4px 20px;
+  }
+
+  .arc-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .arc-badge {
+    font-size: 12px;
+  }
+
+  /* 07 — tighter repo rows */
+  .repo-item {
+    gap: 12px;
+    padding: 18px 4px;
+    min-height: 64px;
+  }
+
+  .repo-index {
+    flex-basis: 24px;
+  }
+
+  /* Small labels: keep them readable */
+  .tag,
+  .github-stat-label,
+  .contact-link-label,
+  .meta-label {
+    font-size: 12px;
+  }
+
+  .contact-email {
+    min-height: 44px;
+  }
+
+  .footer-row a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Touch screens: no hover, so show project previews outright and drop hover lifts */
+@media (hover: none) {
+  .reactor-preview {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    object-position: center 30%;
+    transition: none;
+  }
+
+  .arc-reactor .reactor-casing {
+    opacity: 0;
+  }
+
+  .stat-card:hover,
+  .github-stat:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .arc-reactor:active {
+    border-color: var(--accent);
+  }
+
+  .project-row:active,
+  .repo-item:active {
+    background-color: rgba(239, 233, 220, 0.06);
+  }
+}
+
 /* Reduced motion: no reveals, no ambient animation */
 @media (prefers-reduced-motion: reduce) {
   html {
