@@ -15,13 +15,36 @@ const HEADERS = {
   ...(process.env.GITHUB_TOKEN ? { 'Authorization': `Bearer ${process.env.GITHUB_TOKEN}` } : {})
 };
 
-// Curated showcase: 8 original projects, arc-tier first (most complex).
+// Curated showcase: 4 featured (arc-tier) projects first, then the index.
+// Optional overrides: title, description, homepage, store, preview.
 const MANIFEST = [
-  { name: 'qst',         tier: 'primary',   art: 'assets/qst-logo.svg' },
-  { name: 'rakshyaa',    tier: 'primary',   art: 'assets/project-rakshyaa.svg', homepage: 'https://rakshyaapp.github.io' },
-  { name: 'terrasim',    tier: 'primary',   art: 'assets/project-terrasim.svg', homepage: 'https://terrasim.rabidahal.com.np' },
-  { name: 'flight-sim',  tier: 'primary',   art: 'assets/project-flight-sim.svg', homepage: 'https://flightsim.rabidahal.com.np' },
-  { name: 'cracked',     tier: 'secondary', art: 'assets/project-cracked.svg', homepage: 'https://cracked.rabidahal.com.np' },
+  {
+    name: 'cracked', tier: 'primary', art: 'assets/project-cracked.svg',
+    preview: 'assets/preview-cracked.jpg',
+    homepage: 'https://cracked.rabidahal.com.np',
+    description: 'A neon room-clearing 3D FPS for Android. Procedural levels, boss rooms, three guns and an endless mode. Live on Google Play.',
+    store: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.cracked.pro' }
+  },
+  {
+    name: 'qst', tier: 'primary', art: 'assets/qst-logo.svg',
+    preview: 'assets/preview-qst.jpg',
+    homepage: 'https://qst.rabidahal.com.np'
+  },
+  {
+    name: 'rakshyaa', tier: 'primary', title: 'RAKSHYAA V2', art: 'assets/project-rakshyaa.svg',
+    preview: 'assets/preview-rakshyaa.jpg',
+    homepage: 'https://rakshyaapp.github.io',
+    description: 'Native Kotlin rebuild of the women’s safety app: SOS countdown for trusted contacts, live location, encrypted evidence, with a Cloudflare Workers backend and admin portal.',
+    store: { label: 'Play Store — coming soon', url: null }
+  },
+  {
+    name: 'pran-rekha', tier: 'primary', title: 'PRAN REKHA', art: 'assets/project-pranrekha.svg',
+    preview: 'assets/preview-pran-rekha.jpg',
+    homepage: 'https://pranrekha.rabidahal.com.np',
+    description: 'Emergency patient-record prototype. Patients choose what to share; paramedics get a short-lived, audited view via RFID or QR; hospitals receive pre-arrival alerts.'
+  },
+  { name: 'terrasim',    tier: 'secondary', art: 'assets/project-terrasim.svg', homepage: 'https://terrasim.rabidahal.com.np' },
+  { name: 'flight-sim',  tier: 'secondary', art: 'assets/project-flight-sim.svg', homepage: 'https://flightsim.rabidahal.com.np' },
   { name: 'rubiks-solver', tier: 'secondary', art: 'assets/project-rubiks.svg' },
   { name: 'trail-track', tier: 'secondary', art: 'assets/project-trail-track.svg' },
   { name: 'Geo_Quiz',    tier: 'secondary', art: 'assets/project-geo-quiz.svg' }
@@ -62,7 +85,7 @@ function enrich(repo, manifestEntry) {
   return {
     name: repo.name,
     title: manifestEntry.title || toTitle(repo.name),
-    description: repo.description || '',
+    description: manifestEntry.description || repo.description || '',
     language: repo.language || null,
     stars: repo.stargazers_count ?? 0,
     forks: repo.forks_count ?? 0,
@@ -71,6 +94,8 @@ function enrich(repo, manifestEntry) {
     url: repo.html_url,
     homepage: manifestEntry.homepage || repo.homepage || null,
     art: manifestEntry.art,
+    preview: manifestEntry.preview || null,
+    store: manifestEntry.store || null,
     tags: toTags(repo),
     tier: manifestEntry.tier
   };

@@ -949,6 +949,31 @@ body.past-hero #webgl-canvas {
   right: -25%;
 }
 
+/* Project preview: a screenshot or graphic that wipes in over the logo on hover */
+.reactor-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 4;
+  opacity: 0;
+  transform: scale(1.08);
+  clip-path: inset(0 0 0 100%);
+  transition:
+    clip-path 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.8s cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 0.3s linear;
+  pointer-events: none;
+}
+
+.arc-reactor:hover .reactor-preview,
+.arc-reactor:focus-visible .reactor-preview {
+  opacity: 1;
+  transform: scale(1);
+  clip-path: inset(0 0 0 0);
+}
+
 .arc-reactor:active .reactor-core {
   box-shadow:
     inset 0 0 80px rgba(255, 77, 0, 0.3),
@@ -1007,7 +1032,9 @@ body.past-hero #webgl-canvas {
 
 .arc-links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
   margin-top: 6px;
   font-size: 13px;
 }
@@ -1022,6 +1049,12 @@ body.past-hero #webgl-canvas {
 
 .arc-links a:hover {
   color: var(--accent-dark);
+}
+
+.arc-badge {
+  color: var(--muted);
+  border: 1px dashed var(--hairline);
+  padding: 4px 10px;
 }
 
 /* 05 - PROJECT INDEX (table with hover previews) */
@@ -1654,5 +1687,17 @@ body.past-hero #webgl-canvas {
 
   .letter-hover:hover {
     transform: none;
+  }
+
+  .reactor-preview {
+    clip-path: none;
+    transform: none;
+    transition: opacity 0.2s linear;
+  }
+
+  .arc-reactor:hover .reactor-preview,
+  .arc-reactor:focus-visible .reactor-preview {
+    transform: none;
+    clip-path: none;
   }
 }

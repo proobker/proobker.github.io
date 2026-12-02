@@ -316,83 +316,21 @@ const ghRepos = document.getElementById('gh-repos');
 const ghFollowers = document.getElementById('gh-followers');
 const ghUpdated = document.getElementById('gh-updated');
 
+const fallbackProjects = [
+  {"name":"cracked", "title":"CRACKED", "description":"A neon room-clearing 3D FPS for Android. Procedural levels, boss rooms, three guns and an endless mode. Live on Google Play.", "language":"GDScript", "stars":0, "forks":0, "year":2026, "url":"https://github.com/proobker/cracked", "homepage":"https://cracked.rabidahal.com.np", "art":"assets/project-cracked.svg", "preview":"assets/preview-cracked.jpg", "store":{"label":"Google Play", "url":"https://play.google.com/store/apps/details?id=com.cracked.pro"}, "tier":"primary"},
+  {"name":"qst", "title":"QST", "description":"qst turns real life into an RPG-style social adventure game. Players receive AI-generated quests based on hobbies and location, complete quests with proof uploads, and earn XP/badges when more than 50% of their friends approve the completion post.", "language":"TypeScript", "stars":1, "forks":0, "year":2026, "url":"https://github.com/proobker/qst", "homepage":"https://qst.rabidahal.com.np", "art":"assets/qst-logo.svg", "preview":"assets/preview-qst.jpg", "store":null, "tier":"primary"},
+  {"name":"rakshyaa", "title":"RAKSHYAA V2", "description":"Native Kotlin rebuild of the women’s safety app: SOS countdown for trusted contacts, live location, encrypted evidence, with a Cloudflare Workers backend and admin portal.", "language":"Kotlin", "stars":2, "forks":1, "year":2026, "url":"https://github.com/proobker/rakshyaa", "homepage":"https://rakshyaapp.github.io", "art":"assets/project-rakshyaa.svg", "preview":"assets/preview-rakshyaa.jpg", "store":{"label":"Play Store — coming soon", "url":null}, "tier":"primary"},
+  {"name":"pran-rekha", "title":"PRAN REKHA", "description":"Emergency patient-record prototype. Patients choose what to share; paramedics get a short-lived, audited view via RFID or QR; hospitals receive pre-arrival alerts.", "language":"TypeScript", "stars":0, "forks":0, "year":2026, "url":"https://github.com/proobker/pran-rekha", "homepage":"https://pranrekha.rabidahal.com.np", "art":"assets/project-pranrekha.svg", "preview":"assets/preview-pran-rekha.jpg", "store":null, "tier":"primary"},
+  {"name":"terrasim", "title":"TERRASIM", "description":"", "language":"Python", "stars":0, "forks":0, "year":2026, "url":"https://github.com/proobker/terrasim", "homepage":"https://terrasim.rabidahal.com.np", "art":"assets/project-terrasim.svg", "preview":null, "store":null, "tier":"secondary"},
+  {"name":"flight-sim", "title":"FLIGHT SIM", "description":"SkyMesh - Failure-Resilient Peer-to-Peer Aircraft Conflict Resolution Simulator", "language":"Python", "stars":0, "forks":0, "year":2026, "url":"https://github.com/proobker/flight-sim", "homepage":"https://flightsim.rabidahal.com.np", "art":"assets/project-flight-sim.svg", "preview":null, "store":null, "tier":"secondary"},
+  {"name":"rubiks-solver", "title":"RUBIKS SOLVER", "description":"An web page that guides user to solve a rubik's cube and learn notation and stuff", "language":"TypeScript", "stars":0, "forks":0, "year":2026, "url":"https://github.com/proobker/rubiks-solver", "homepage":"https://rubiks.rabidahal.com.np", "art":"assets/project-rubiks.svg", "preview":null, "store":null, "tier":"secondary"},
+  {"name":"trail-track", "title":"TRAIL TRACK", "description":"Turn your photos into animated trails on a map", "language":"TypeScript", "stars":0, "forks":0, "year":2026, "url":"https://github.com/proobker/trail-track", "homepage":null, "art":"assets/project-trail-track.svg", "preview":null, "store":null, "tier":"secondary"},
+  {"name":"Geo_Quiz", "title":"GEO QUIZ", "description":"A fun and interactive quiz game where players guess countries of the world. Test your geography knowledge with a simple word challenge", "language":"Python", "stars":1, "forks":0, "year":2025, "url":"https://github.com/proobker/Geo_Quiz", "homepage":null, "art":"assets/project-geo-quiz.svg", "preview":null, "store":null, "tier":"secondary"}
+];
+
 const fallbackProjectsData = {
-  arcs: [
-    {
-      name: "qst", title: "QST", description: "RPG-style social adventure game — AI quests, proof uploads, XP badges.",
-      language: "TypeScript", stars: 1, forks: 0, year: 2026,
-      url: "https://github.com/proobker/qst", homepage: "https://qst-kappa.vercel.app",
-      art: "assets/qst-logo.svg"
-    },
-    {
-      name: "rakshyaa", title: "RAKSHYAA", description: "V2 of the women's safety app.",
-      language: "Kotlin", stars: 2, forks: 1, year: 2026,
-      url: "https://github.com/proobker/rakshyaa", homepage: "https://rakshyaa.vercel.app",
-      art: "assets/project-rakshyaa.svg"
-    },
-    {
-      name: "terrasim", title: "TERRASIM", description: "Terrain simulation engine.",
-      language: "Python", stars: 0, forks: 0, year: 2026,
-      url: "https://github.com/proobker/terrasim", homepage: null,
-      art: "assets/project-terrasim.svg"
-    },
-    {
-      name: "flight-sim", title: "FLIGHT SIM", description: "SkyMesh — P2P aircraft conflict resolution simulator.",
-      language: "Python", stars: 0, forks: 0, year: 2026,
-      url: "https://github.com/proobker/flight-sim", homepage: null,
-      art: "assets/project-flight-sim.svg"
-    }
-  ],
-  projects: [
-    {
-      name: "qst", title: "QST", description: "RPG-style social adventure game — AI quests, proof uploads, XP badges.",
-      language: "TypeScript", stars: 1, forks: 0, year: 2026,
-      url: "https://github.com/proobker/qst", homepage: "https://qst-kappa.vercel.app",
-      art: "assets/qst-logo.svg"
-    },
-    {
-      name: "rakshyaa", title: "RAKSHYAA", description: "V2 of the women's safety app.",
-      language: "Kotlin", stars: 2, forks: 1, year: 2026,
-      url: "https://github.com/proobker/rakshyaa", homepage: "https://rakshyaa.vercel.app",
-      art: "assets/project-rakshyaa.svg"
-    },
-    {
-      name: "terrasim", title: "TERRASIM", description: "Terrain simulation engine.",
-      language: "Python", stars: 0, forks: 0, year: 2026,
-      url: "https://github.com/proobker/terrasim", homepage: null,
-      art: "assets/project-terrasim.svg"
-    },
-    {
-      name: "flight-sim", title: "FLIGHT SIM", description: "SkyMesh — P2P aircraft conflict resolution simulator.",
-      language: "Python", stars: 0, forks: 0, year: 2026,
-      url: "https://github.com/proobker/flight-sim", homepage: null,
-      art: "assets/project-flight-sim.svg"
-    },
-    {
-      name: "cracked", title: "CRACKED", description: "A 3D first-person shooter built in Godot.",
-      language: "GDScript", stars: 0, forks: 0, year: 2026,
-      url: "https://github.com/proobker/cracked", homepage: null,
-      art: "assets/project-cracked.svg"
-    },
-    {
-      name: "rakshya_app", title: "RAKSHYA APP", description: "One-tap SOS personal safety mobile app (V1).",
-      language: "TypeScript", stars: 1, forks: 0, year: 2026,
-      url: "https://github.com/proobker/rakshya_app", homepage: "https://rakshyaapp.github.io",
-      art: "assets/project-rakshya.svg"
-    },
-    {
-      name: "rubiks-solver", title: "RUBIKS SOLVER", description: "Interactive guide to solve a Rubik's cube and learn notation.",
-      language: "TypeScript", stars: 0, forks: 0, year: 2026,
-      url: "https://github.com/proobker/rubiks-solver", homepage: null,
-      art: "assets/project-rubiks.svg"
-    },
-    {
-      name: "A_Star_Algoritihm", title: "A* PATHFINDER", description: "Complete A* pathfinding visualizer for black-and-white map images.",
-      language: "Python", stars: 1, forks: 0, year: 2025,
-      url: "https://github.com/proobker/A_Star_Algoritihm", homepage: null,
-      art: "assets/project-pathfinder.svg"
-    }
-  ]
+  arcs: fallbackProjects.filter((p) => p.tier === 'primary'),
+  projects: fallbackProjects
 };
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
@@ -414,11 +352,20 @@ const repoItemMarkup = (repo, index) => `
   </a>
 `;
 
+const storeLinkMarkup = (store) => {
+  if (!store) return '';
+  return store.url
+    ? `<a href="${escapeHtml(store.url)}" target="_blank" rel="noreferrer noopener">${escapeHtml(store.label)} ↗</a>`
+    : `<span class="arc-badge">${escapeHtml(store.label)}</span>`;
+};
+
 const arcMarkup = (proj, index) => `
   <article class="grid-span-6 arc-container">
     <a class="arc-reactor" href="${escapeHtml(proj.homepage || proj.url)}" target="_blank" rel="noreferrer noopener" aria-label="Open ${escapeHtml(proj.title)}">
       <img src="${escapeHtml(proj.art)}" alt="" class="reactor-casing" loading="lazy">
-      <div class="reactor-core" aria-hidden="true"></div>
+      ${proj.preview
+        ? `<img src="${escapeHtml(proj.preview)}" alt="" class="reactor-preview" loading="lazy" aria-hidden="true">`
+        : '<div class="reactor-core" aria-hidden="true"></div>'}
     </a>
     <div class="arc-meta">
       <div class="arc-index font-mono">${pad(index + 1)} / ${escapeHtml(proj.year)}</div>
@@ -430,6 +377,7 @@ const arcMarkup = (proj, index) => `
       </ul>
       <div class="arc-links font-mono">
         ${proj.homepage ? `<a href="${escapeHtml(proj.homepage)}" target="_blank" rel="noreferrer noopener">Live demo ↗</a>` : ''}
+        ${storeLinkMarkup(proj.store)}
         <a href="${escapeHtml(proj.url)}" target="_blank" rel="noreferrer noopener">Source ↗</a>
       </div>
     </div>
@@ -437,7 +385,7 @@ const arcMarkup = (proj, index) => `
 `;
 
 const projectRowMarkup = (proj, index) => `
-  <tr class="project-row" data-preview="${escapeHtml(proj.art)}" data-href="${escapeHtml(proj.homepage || proj.url)}" tabindex="0">
+  <tr class="project-row" data-preview="${escapeHtml(proj.preview || proj.art)}" data-href="${escapeHtml(proj.homepage || proj.url)}" tabindex="0">
     <td class="font-mono row-index">${pad(index + 1)}</td>
     <td class="display-row-title">${escapeHtml(proj.title)}</td>
     <td class="col-desc row-desc">${escapeHtml(describe(proj))}</td>
