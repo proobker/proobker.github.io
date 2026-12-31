@@ -17,12 +17,14 @@ const HEADERS = {
 
 // Curated showcase: 4 featured (arc-tier) projects first, then the index.
 // Optional overrides: title, description, homepage, store, preview.
+// `private: { language, year }` keeps a private repo listed, without a source link.
 const MANIFEST = [
   {
     name: 'cracked', tier: 'primary', art: 'assets/project-cracked.svg',
     preview: 'assets/preview-cracked.jpg',
+    private: { language: 'GDScript', year: 2026 },
     homepage: 'https://cracked.rabidahal.com.np',
-    description: 'A neon room-clearing 3D FPS for Android. Procedural levels, boss rooms, three guns and an endless mode. Live on Google Play.',
+    description: 'A neon room-clearing 3D FPS for Android. Procedural levels, boss rooms, nine guns and an endless mode. Live on Google Play.',
     store: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.cracked.pro' }
   },
   {
@@ -35,13 +37,21 @@ const MANIFEST = [
     preview: 'assets/preview-rakshyaa.jpg',
     homepage: 'https://rakshyaapp.github.io',
     description: 'Native Kotlin rebuild of the women’s safety app: SOS countdown for trusted contacts, live location, encrypted evidence, with a Cloudflare Workers backend and admin portal.',
-    store: { label: 'Play Store — coming soon', url: null }
+    store: { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.rakshyaa.rakshyaa' }
   },
   {
     name: 'pran-rekha', tier: 'primary', title: 'PRAN REKHA', art: 'assets/project-pranrekha.svg',
     preview: 'assets/preview-pran-rekha.jpg',
     homepage: 'https://pranrekha.rabidahal.com.np',
     description: 'Emergency patient-record prototype. Patients choose what to share; paramedics get a short-lived, audited view via RFID or QR; hospitals receive pre-arrival alerts.'
+  },
+  {
+    name: 'PQOpay', tier: 'secondary', title: 'PQOPAY', art: 'assets/project-pqopay.svg',
+    description: 'Post-quantum offline payments: phones pay each other over animated QR codes. 2nd runner-up and Best Technical Implementation at DeerHack 2026.'
+  },
+  {
+    name: 'Forest-i', tier: 'secondary', title: 'FOREST-I', art: 'assets/project-forest-i.svg',
+    description: 'Forest-fire early warning for Nepal from satellite data, ground sensors and a camera. Winner of the Trinity Intra-College Hackathon 2026.'
   },
   { name: 'terrasim',    tier: 'secondary', art: 'assets/project-terrasim.svg', homepage: 'https://terrasim.rabidahal.com.np' },
   { name: 'flight-sim',  tier: 'secondary', art: 'assets/project-flight-sim.svg', homepage: 'https://flightsim.rabidahal.com.np' },
@@ -90,7 +100,7 @@ function enrich(repo, manifestEntry) {
     stars: repo.stargazers_count ?? 0,
     forks: repo.forks_count ?? 0,
     year: new Date(repo.created_at).getFullYear(),
-    updated_at: repo.pushed_at || repo.updated_at,
+    updated_at: repo.pushed_at || repo.updated_at || null,
     url: repo.html_url,
     homepage: manifestEntry.homepage || repo.homepage || null,
     art: manifestEntry.art,
@@ -107,7 +117,12 @@ async function main() {
 
   const projects = MANIFEST
     .map((entry) => {
-      const repo = byName.get(entry.name);
+      const repo = byName.get(entry.name)
+        || (entry.private && {
+          name: entry.name, language: entry.private.language,
+          created_at: `${entry.private.year}-07-01`, html_url: null,
+          stargazers_count: 0, forks_count: 0
+        });
       if (!repo) {
         console.warn(`WARN: repo "${entry.name}" not found, skipping.`);
         return null;

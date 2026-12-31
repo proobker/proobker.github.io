@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#111"/>
+  <rect width="800" height="800" fill="url(#g)" opacity="0.5"/>
+  <g fill="none" stroke="#F4F4F2" stroke-width="2" opacity="0.7">
+    <rect x="160" y="200" width="180" height="340"/><rect x="460" y="200" width="180" height="340"/>
+    <path d="M190 250h50v50h-50z M260 250h50v50h-50z M190 320h50v50h-50z M490 250h50v50h-50z M560 250h50v50h-50z M490 320h50v50h-50z"/>
+  </g>
+  <path d="M260 345H585 M560 325L585 345L560 365" fill="none" stroke="#FF4D00" stroke-width="3"/>
+  <text x="500" y="660" font-family="monospace" font-size="16" letter-spacing="6" fill="#F4F4F2">PQOPAY</text>
+  <text x="500" y="690" font-family="monospace" font-size="11" letter-spacing="4" fill="#FF4D00">OFFLINE PAYMENTS // KT</text>
+</svg>

@@ -1,6 +1,26 @@
 {
-  "generatedAt": "2026-12-31T10:09:00.602Z",
+  "generatedAt": "2026-12-31T12:15:42.096Z",
   "arcs": [
+    {
+      "name": "cracked",
+      "title": "CRACKED",
+      "description": "A neon room-clearing 3D FPS for Android. Procedural levels, boss rooms, nine guns and an endless mode. Live on Google Play.",
+      "language": "GDScript",
+      "stars": 0,
+      "forks": 0,
+      "year": 2026,
+      "updated_at": null,
+      "url": null,
+      "homepage": "https://cracked.rabidahal.com.np",
+      "art": "assets/project-cracked.svg",
+      "preview": "assets/preview-cracked.jpg",
+      "store": {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.cracked.pro"
+      },
+      "tags": "GDSCRIPT // 0★ // 0 FORKS // 2026",
+      "tier": "primary"
+    },
     {
       "name": "qst",
       "title": "QST",
@@ -32,8 +52,8 @@
       "art": "assets/project-rakshyaa.svg",
       "preview": "assets/preview-rakshyaa.jpg",
       "store": {
-        "label": "Play Store — coming soon",
-        "url": null
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.rakshyaa.rakshyaa"
       },
       "tags": "KOTLIN // 2★ // 1 FORKS // 2026",
       "tier": "primary"
@@ -58,6 +78,26 @@
   ],
   "projects": [
     {
+      "name": "cracked",
+      "title": "CRACKED",
+      "description": "A neon room-clearing 3D FPS for Android. Procedural levels, boss rooms, nine guns and an endless mode. Live on Google Play.",
+      "language": "GDScript",
+      "stars": 0,
+      "forks": 0,
+      "year": 2026,
+      "updated_at": null,
+      "url": null,
+      "homepage": "https://cracked.rabidahal.com.np",
+      "art": "assets/project-cracked.svg",
+      "preview": "assets/preview-cracked.jpg",
+      "store": {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.cracked.pro"
+      },
+      "tags": "GDSCRIPT // 0★ // 0 FORKS // 2026",
+      "tier": "primary"
+    },
+    {
       "name": "qst",
       "title": "QST",
       "description": "qst turns real life into an RPG-style social adventure game. Players receive AI-generated quests based on hobbies and location, complete quests with proof uploads, and earn XP/badges when more than 50% of their friends approve the completion post.",
@@ -88,8 +128,8 @@
       "art": "assets/project-rakshyaa.svg",
       "preview": "assets/preview-rakshyaa.jpg",
       "store": {
-        "label": "Play Store — coming soon",
-        "url": null
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.rakshyaa.rakshyaa"
       },
       "tags": "KOTLIN // 2★ // 1 FORKS // 2026",
       "tier": "primary"
@@ -110,6 +150,40 @@
       "store": null,
       "tags": "TYPESCRIPT // 0★ // 0 FORKS // 2026",
       "tier": "primary"
+    },
+    {
+      "name": "PQOpay",
+      "title": "PQOPAY",
+      "description": "Post-quantum offline payments: phones pay each other over animated QR codes. 2nd runner-up and Best Technical Implementation at DeerHack 2026.",
+      "language": "Kotlin",
+      "stars": 0,
+      "forks": 0,
+      "year": 2026,
+      "updated_at": "2026-12-31T10:57:47Z",
+      "url": "https://github.com/proobker/PQOpay",
+      "homepage": null,
+      "art": "assets/project-pqopay.svg",
+      "preview": null,
+      "store": null,
+      "tags": "KOTLIN // 0★ // 0 FORKS // 2026",
+      "tier": "secondary"
+    },
+    {
+      "name": "Forest-i",
+      "title": "FOREST-I",
+      "description": "Forest-fire early warning for Nepal from satellite data, ground sensors and a camera. Winner of the Trinity Intra-College Hackathon 2026.",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "year": 2026,
+      "updated_at": "2026-12-15T05:46:22Z",
+      "url": "https://github.com/proobker/Forest-i",
+      "homepage": null,
+      "art": "assets/project-forest-i.svg",
+      "preview": null,
+      "store": null,
+      "tags": "PYTHON // 0★ // 0 FORKS // 2026",
+      "tier": "secondary"
     },
     {
       "name": "terrasim",
