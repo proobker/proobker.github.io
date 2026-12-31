@@ -1,26 +1,6 @@
 {
-  "generatedAt": "2026-12-30T10:16:01.465Z",
+  "generatedAt": "2026-12-31T10:09:00.602Z",
   "arcs": [
-    {
-      "name": "cracked",
-      "title": "CRACKED",
-      "description": "A neon room-clearing 3D FPS for Android. Procedural levels, boss rooms, three guns and an endless mode. Live on Google Play.",
-      "language": "GDScript",
-      "stars": 0,
-      "forks": 0,
-      "year": 2026,
-      "updated_at": "2026-12-29T14:38:35Z",
-      "url": "https://github.com/proobker/cracked",
-      "homepage": "https://cracked.rabidahal.com.np",
-      "art": "assets/project-cracked.svg",
-      "preview": "assets/preview-cracked.jpg",
-      "store": {
-        "label": "Google Play",
-        "url": "https://play.google.com/store/apps/details?id=com.cracked.pro"
-      },
-      "tags": "GDSCRIPT // 0★ // 0 FORKS // 2026",
-      "tier": "primary"
-    },
     {
       "name": "qst",
       "title": "QST",
@@ -29,7 +9,7 @@
       "stars": 1,
       "forks": 0,
       "year": 2026,
-      "updated_at": "2026-12-29T19:49:04Z",
+      "updated_at": "2026-12-30T19:19:05Z",
       "url": "https://github.com/proobker/qst",
       "homepage": "https://qst.rabidahal.com.np",
       "art": "assets/qst-logo.svg",
@@ -78,26 +58,6 @@
   ],
   "projects": [
     {
-      "name": "cracked",
-      "title": "CRACKED",
-      "description": "A neon room-clearing 3D FPS for Android. Procedural levels, boss rooms, three guns and an endless mode. Live on Google Play.",
-      "language": "GDScript",
-      "stars": 0,
-      "forks": 0,
-      "year": 2026,
-      "updated_at": "2026-12-29T14:38:35Z",
-      "url": "https://github.com/proobker/cracked",
-      "homepage": "https://cracked.rabidahal.com.np",
-      "art": "assets/project-cracked.svg",
-      "preview": "assets/preview-cracked.jpg",
-      "store": {
-        "label": "Google Play",
-        "url": "https://play.google.com/store/apps/details?id=com.cracked.pro"
-      },
-      "tags": "GDSCRIPT // 0★ // 0 FORKS // 2026",
-      "tier": "primary"
-    },
-    {
       "name": "qst",
       "title": "QST",
       "description": "qst turns real life into an RPG-style social adventure game. Players receive AI-generated quests based on hobbies and location, complete quests with proof uploads, and earn XP/badges when more than 50% of their friends approve the completion post.",
@@ -105,7 +65,7 @@
       "stars": 1,
       "forks": 0,
       "year": 2026,
-      "updated_at": "2026-12-29T19:49:04Z",
+      "updated_at": "2026-12-30T19:19:05Z",
       "url": "https://github.com/proobker/qst",
       "homepage": "https://qst.rabidahal.com.np",
       "art": "assets/qst-logo.svg",
